@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="image/ritm logo.jpeg" alt="College Logo" style="border-radius: 50%;">
+                <h1>RAMESHWARAM INSTITUTE OF TECHNOLOGY AND MANAGEMENT,LUCKNOW 227202</h1>
+            </div>
+            <ul class="nav-links" style="padding-left: 5vw;">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Admissions</a></li>
+                <li><a href="#">Courses</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="hero">
+            <h2>Explore The Indoor Navigation Pannel</h2>
+            <p>Find Direction for visit college.</p>
+            <br>
+            <div class="option">
+                <label for="currentLocation">Select Start Point</label><br>
+                <select id="currentLocation">
+                    <option value="">Select Your Current Position</option>
+                    <option value="Gate">Gate</option>
+                    <!-- <option value="ASection">A/c Section</option> -->
+                    <option value="Chairman">Chairman Office</option>
+                    <option value="Director">Director Office</option>
+                    <option value="Canteen">College Canteen</option>
+                    <option value="Admission">Admission Cell</option>
+                    <option value="GirlsHostel">Girls Hostel</option>
+                    <option value="TeaStall">Tea Stall</option>
+                </select><br>
+                <!-- <h5>End Point</h5> -->
+                <label for="desiredLocation">Select Destination</label><br>
+                <select id="desiredLocation">
+                    <option value="">Select Your Desired Position</option>
+                    <option value="Gate">Gate</option>
+                    <option value="ASection">A/c Section</option>
+                    <option value="Chairman">Chairman Office</option>
+                    <option value="Director">Director Office</option>
+                    <option value="MBA">MBA Department</option>
+                    <option value="Canteen">College Canteen</option>
+                    <option value="Admission">Admission Cell</option>
+                    <option value="GirlsHostel">Girls Hostel</option>
+                    <option value="TeaStall">Tea Stall</option>
+                    <option value="Seminar">Seminar</option>
+                </select>
+                <br>
+                <!-- <button id="findDirection">Find Direction</button> -->
+                <div class="buttons">
+                    <a href="https://www.youtube.com/watch?v=1FdAU5rlgDs&t=2s&ab_channel=RameshwaramGroupOfInstituions" class="btn">View campus architecture</a>
+                    <button onclick="findRoot()" class="btn">Find The Route</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <div class="loader-wrapper">
+        <div class="loader">Route is Creating....</div>   
+    </div>
+    <!-- Your GIF images with relevant IDs -->
+    <img src="image/AdmissionToCanteen.gif" class="gif-image" id="AdmissionToCanteen">
+    <img src="image/AdmissionToASection.gif" class="gif-image" id="AdmissionToASection">
+    <img src="image/AdmissionToChairman.gif" class="gif-image" id="AdmissionToChairman">
+    <img src="image/AdmissionToDean.gif" class="gif-image" id="AdmissionToDean">
+    <img src="image/AdmissionToDirector.gif" class="gif-image" id="AdmissionToDirector">
+    <img src="image/AdmissionTOGate.gif" class="gif-image" id="AdmissionToGate">
+    <img src="image/AdmissionTOGirlsHostel.gif" class="gif-image" id="AdmissionToGirlsHostel">
+    <img src="image/AdmissionTOMBA.gif" class="gif-image" id="AdmissionToMBA">
+    <img src="image/AdmissionToSeminar.gif" class="gif-image" id="AdmissionToSeminar">
+    <img src="image/AdmissionTOTeaStall.gif" class="gif-image" id="AdmissionToTeaStall">
+    <img src="image/CanteenToASection.gif" class="gif-image" id="CanteenToASection">
+    <img src="image/CanteenToChairman.gif" class="gif-image" id="CanteenToChairman">
+    <img src="image/CanteenToDirector.gif" class="gif-image" id="CanteenToDirector">
+    <img src="image/CanteenToGate.gif" class="gif-image" id="CanteenToGate">
+    <img src="image/CanteenToMBA.gif" class="gif-image" id="CanteenToMBA">
+    <img src="image/CanteenToAdmission.gif" class="gif-image" id="CanteenToAdmission">
+    <img src="image/CanteenToSeminar.gif" class="gif-image" id="CanteenToSeminar">
+    <img src="image/CanteenToGirlsHostel.gif" class="gif-image" id="CanteenToGirlsHostel">
+    <img src="image/CanteenToTeaStall.gif" class="gif-image" id="CanteenToTeaStall">
+    <img src="image/ChairmanToAdmission.gif" class="gif-image" id="ChairmanToAdmission">
+    <img src="image/ChairmanToAsection.gif" class="gif-image" id="ChairmanToASection">
+    <img src="image/ChairmanToDirector.gif" class="gif-image" id="ChairmanToDirector">
+    <img src="image/ChairmanToCanteen.gif" class="gif-image" id="ChairmanToCanteen">
+    <img src="image/ChairmanToGate.gif" class="gif-image" id="ChairmanToGate">
+    <img src="image/ChairmanToGirlsHostel.gif" class="gif-image" id="ChairmanToGirlsHostel">
+    <img src="image/ChairmanToMBA.gif" class="gif-image" id="ChairmanToMBA">
+    <img src="image/ChairmanToSeminar.gif" class="gif-image" id="ChairmanToSeminar">
+    <img src="image/ChairmanToTeaStall.gif" class="gif-image" id="ChairmanToTeaStall">
+    <img src="image/DirectorToAdmission.gif" class="gif-image" id="DirectorToAdmission">
+    <img src="image/DirectorToCanteen.gif" class="gif-image" id="DirectorToCanteen">
+    <img src="image/DirectorToChairman.gif" class="gif-image" id="DirectorToChairman">
+    <img src="image/DirectorToGate.gif" class="gif-image" id="DirectorToGate">
+    <img src="image/DirectorToGirlsHostel.gif" class="gif-image" id="DirectorToGirlsHostel">
+    <img src="image/DirectorToMBA.gif" class="gif-image" id="DirectorToMBA">
+    <img src="image/DirectorToASection.gif" class="gif-image" id="DirectorToASection">
+    <img src="image/DirectorToSeminar.gif" class="gif-image" id="DirectorToSeminar">
+    <img src="image/DirectorToTeaStall.gif" class="gif-image" id="DirectorToTeaStall">
+    <img src="image/GateToAdmission.gif" class="gif-image" id="GateToAdmission">
+    <img src="image/GateToASection.gif" class="gif-image" id="GateToASection">
+    <img src="image/GateToCanteen.gif" class="gif-image" id="GateToCanteen">
+    <img src="image/GateToChairman.gif" class="gif-image" id="GateToChairman">
+    <img src="image/GateToDean.gif" class="gif-image" id="GateToDean">
+    <img src="image/GateToDirector.gif" class="gif-image" id="GateToDirector">
+    <img src="image/GateToGirlsHostel.gif" class="gif-image" id="GateToGirlsHostel">
+    <img src="image/GateToMBA.gif" class="gif-image" id="GateToMBA">
+    <img src="image/GateToSeminar.gif" class="gif-image" id="GateToSeminar">
+    <img src="image/GateToTeaStall.gif" class="gif-image" id="GateToTeaStall">
+    <img src="image/GirlsHostelToASection.gif" class="gif-image" id="GirlsHostelToASection">
+    <img src="image/GirlsHostelToCanteen.gif" class="gif-image" id="GirlsHostelToCanteen">
+    <img src="image/GirlsHostelToChairman.gif" class="gif-image" id="GirlsHostelToChairman">
+    <img src="image/GirlsHostelToDirector.gif" class="gif-image" id="GirlsHostelToDirector">
+    <img src="image/GirlsHostelToGate.gif" class="gif-image" id="GirlsHostelToGate">
+    <img src="image/GirlsHostelToMBA.gif" class="gif-image" id="GirlsHostelToMBA">
+    <img src="image/GirlsHostelToTeaStall.gif" class="gif-image" id="GirlsHostelToTeaStall">
+    <img src="image/GirlsHostelToAdmission.gif" class="gif-image" id="GirlsHostelToAdmission">
+    <img src="image/GirlsHostelToSeminar.gif" class="gif-image" id="GirlsHostelToSeminar">
+    <img src="image/SeminaToAdmission.gif" class="gif-image" id="SeminarToAdmission">
+    <img src="image/TeaStallToAdmission.gif" class="gif-image" id="TeaStallToAdmission">
+    <img src="image/TeaStallToChairman.gif" class="gif-image" id="TeaStallToChairman">
+    <img src="image/TeaStallToDean.gif" class="gif-image" id="TeaStallToDean">
+    <img src="image/TeaStallToDirector.gif" class="gif-image" id="TeaStallToDirector">
+    <img src="image/TeaStallToGate.gif" class="gif-image" id="TeaStallToGate">
+    <img src="image/TeaStallToGirlsHostel.gif" class="gif-image" id="TeaStallToGirlsHostel">
+    <img src="image/TeaStallToASection.gif" class="gif-image" id="TeaStallToASection">
+    <img src="image/TeaStallToSeminar.gif" class="gif-image" id="TeaStallToSeminar">
+    <img src="image/TeaStallToMBA.gif" class="gif-image" id="TeaStallToMBA">
+    <img src="image/TeaStallToCanteen.gif" class="gif-image" id="TeaStallToCanteen">
+    
+    <!-- Add other GIF images similarly -->
+
+  
+
+
+    <script>
+
+function findRoot() {
+    var currentLocation = document.getElementById("currentLocation").value;
+    var desiredLocation = document.getElementById("desiredLocation").value;
+
+    console.log("Current Location:", currentLocation);
+    console.log("Desired Location:", desiredLocation);
+
+    var imageId = currentLocation + "To" + desiredLocation;
+    console.log("Image ID:", imageId);
+
+    var relevantImage = document.getElementById(imageId);
+    var gifImages = document.querySelectorAll('.gif-image');
+    
+    // Hide all GIF images
+    gifImages.forEach(function(image) {
+        image.style.display = "none";
+    });
+
+    if (relevantImage) {
+        // Show the loader
+        var loaderWrapper = document.querySelector('.loader-wrapper');
+        loaderWrapper.style.display = 'block';
+
+        // Hide the loader and show the relevant GIF image after 7 seconds
+        setTimeout(function() {
+            loaderWrapper.style.display = 'none';
+            relevantImage.style.display = 'none';
+            window.open(relevantImage.src, '_blank');
+        }, 3000);
+    } else {
+        console.log("Image not found for this route.");
+    }
+
+    
+}
+
+
+
+
+    </script>
+
+
+
+    <footer>
+        <section class="detail">
+            <div class="column1">
+
+                <div class="head">Available Courses </div>
+                <div class="list">
+                    <ul>
+                        <a>M.Tech</a>
+                        <a>B.Tech</a>
+                        <a>MBA</a>
+                        <a>Polytechnic</a>
+                        <a>D.Pharma</a>
+                        <a>B.Pharma</a>
+                        <a>M.Pharma</a>
+                    </ul>
+                </div>
+            </div>
+            <div class="column1">
+                <div class="head">Main Menu </div>
+                <div class="list">
+                    <ul>
+                        <a>Our Institute</a>
+                        <a>Placement</a>
+                        <a>Admissions</a>
+                        <a>Grievance Cell</a>
+                    </ul>
+                </div>
+            </div>
+            <div class="column1">
+                <div class="head">Contact Us </div>
+                <div class="list">
+                    <ul>
+                        <a href="https://www.ritm.in/contact-us.php"> 6390000630</a>
+                        <a href="https://www.ritm.in/contact-us.php"> 
+                            info@ritm.in</a>
+                        <a href="https://www.ritm.in/contact-us.php">facebook</a>
+                        <a href="https://www.ritm.in/contact-us.php">Instagram</a>
+                        <a href="https://www.ritm.in/contact-us.php">You Tube</a>
+                    </ul>
+
+                  
+                </div>
+            </div>
+            <div class="column1">
+                <div class="head">Project Team & Controller </div>
+                <div class="list">
+                    <ul>
+                        <a>Er. Shyam Diwedi [HOD]</a>
+                        <a>Awanish Tiwari</a>
+                        <a>Virendra Sharma</a>
+                        <a>Rishi Gupta & Rishi Katiyar </a>
+                        <a>
+                            Yogesh Goswami & Anand Singh
+                        </a>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </footer>
+
+
+</body>
+
+</html>
