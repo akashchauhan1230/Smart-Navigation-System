@@ -134,10 +134,7 @@ Smart-Navigation-System/
 
 The HTML references a collection of route GIFs stored under the image/ directory.
 
-▶️ How to Run--
-Step 1: Clone the Repository
-git clone https://github.com/your-username/smart-navigation-system.git
-Step 2: Open the Project
+
 
 Navigate to the project directory:
 
